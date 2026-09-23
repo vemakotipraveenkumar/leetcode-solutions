@@ -1,13 +1,24 @@
-class Solution:
-    def findTheDifference(self, s: str, t: str) -> str:
-        k=set()
+class Solution(object):
+    def findTheDifference(self, s, t):
+        """
+        :type s: str
+        :type t: str
+        :rtype: str
+        """
+        d_t = {}
+        for i in range(0,len(t)):
+            if(t[i] in d_t):
+                f = d_t[t[i]]
+                d_t[t[i]]=f+1
+            else:
+                d_t[t[i]]=1
+        #print(d_t)
         for i in range(0,len(s)):
-            for j in range(0,len(t)):
-
-                if j not in k and s[i]==t[j]:
-                    k.add(j)
-                    break
-        for j in range(0,len(t)):
-            if j not in k:
-                return t[j]
+            f=d_t[s[i]]
+            d_t[s[i]]=f-1
+        #print(d_t)
+        for i in d_t.keys():
+            if d_t[i]==1:
+                return i
+        #return "-1"
 
